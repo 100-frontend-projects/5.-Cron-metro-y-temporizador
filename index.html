@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Basic Icons -->
+  <link href="https://cdn.boxicons.com/3.0.8/fonts/basic/boxicons.min.css" rel="stylesheet">
+  <!-- Css -->
+   <link rel="stylesheet" href="css/styles.css">
+  <title>Reloj</title>
+</head>
+<body>
+
+  <main class="general-container">
+    <h1 class="visually-hidden">Cronómetro y Temporizador</h1> <!--Pendiente de dar estilo-->
+
+    <div class="options" role="tablist" aria-label="Herramienta">
+        <button type="button" role="tab" id="tab-chronometer" class="chronometer-option" aria-selected="true" aria-controls="panel-chronometer">Cronómetro</button>
+        <button type="button" role="tab" id="tab-timer" class="timer-option" aria-selected="false" aria-controls="panel-timer">Temporizador</button>
+    </div>
+
+    <!-- Cronometro -->
+    <section class="chronometer" id="panel-chronometer" role="tabpanel" aria-labelledby="tab-chronometer">
+        
+        <div class="time-container">
+          <span id="time-chronometer" role="timer" aria-live="off">
+            <span id="hours">00</span>:
+            <span id="minutes">00</span>:
+            <span id="seconds">00</span>
+          </span>
+        </div>
+
+        <div class="message-container">
+          <span class="message-pause" id="message-pause">Tiempo detenido</span>
+          <span class="message-continue" id="message-continue">Tiempo reanudado</span>
+        </div>
+
+        <div class="actions">
+          <button type="button" id="lap-chronometer" aria-label="Vuelta" disabled>
+            <i class="bx bx-flag" aria-hidden="true"></i>
+          </button>
+
+          <button type="button" id="restart-chronometer" aria-label="Reiniciar" disabled>
+            <i class="bx bx-rotate-ccw" aria-hidden="true"></i>
+          </button>
+
+          <button type="button" id="start-chronometer" aria-label="Iniciar">
+            <i class="bx bx-play" aria-hidden="true" id="start-icon"></i>
+          </button>
+        </div>
+
+        <ol class="laps" id="laps-chronometer" aria-label="Vueltas registradas">
+          <!--Aqui se renderizan las vueltas registradas-->
+        </ol>
+    </section>
+
+    <!-- Temporizador -->
+    <section class="timer" id="panel-timer" role="tabpanel" aria-labelledby="tab-timer" hidden>
+        <div class="time-container">
+          <span id="time-timer" role="timer" aria-live="off">05:00</span>
+        </div>
+
+        <div class="time-input">
+          <div class="field">
+            <label for="minutes-timer">Minutos</label>
+            <input type="number" id="minutes-timer" min="0" max="99" step="1" inputmode="numeric" value="5">
+          </div>
+
+          <div class="field">
+            <label for="seconds-timer">Segundos</label>
+            <input type="number" id="seconds-timer" min="0" max="59" step="1" inputmode="numeric" value="0">
+          </div>
+        </div>
+
+        <div class="presets" role="group" aria-label="Duraciones rápidas">
+          <button type="button" class="preset" data-minutos="1">1 min</button>
+          <button type="button" class="preset" data-minutos="5">5 min</button>
+          <button type="button" class="preset" data-minutos="10">10 min</button>
+          <button type="button" class="preset" data-minutos="25">25 min</button>
+        </div>
+
+        <div class="actions">
+          <button type="button" id="restart-timer" aria-label="Reiniciar" disabled>
+            <i class="bx bx-rotate-ccw" aria-hidden="true"></i>
+          </button>
+
+          <button type="button" id="cancel-timer" aria-label="Cancelar" disabled>
+            <i class="bx bx-x" aria-hidden="true"></i>
+          </button>
+
+          <button type="button" id="start-timer" aria-label="Iniciar">
+            <i class="bx bx-play" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <p class="status" id="status-timer" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <script src="js/scripts.js"></script>
+</body>
+</html>
+  

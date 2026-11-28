@@ -1,0 +1,276 @@
+:root {
+  --surface: #ffffff;
+  --ink: #111111;
+  --muted: #6b7280;
+  --line: #d7dae0;
+  --soft: #f4f5f7;
+  --ok: #15803d;
+  --danger: #b91c1c;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+  font-family: serif;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 24px;
+  font-family: serif;
+}
+
+.general-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px;
+  width: min(100%, 380px);
+}
+
+/*Cabezera*/
+.general-container h1 {
+  font-size: 1.3rem;
+  letter-spacing: .08em;
+  color: var(--muted);
+  margin-bottom: 15px;
+}
+
+.options {
+  display: flex;
+  align-self: stretch;
+}
+
+.options button {
+  flex: 1;
+  padding: .7rem 1rem;
+  background-color: #e9ebef;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-bottom: none;
+  border-radius: 10px 10px 0 0;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color .15s, color .15s;
+}
+
+.options button[aria-selected="true"] {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: inset 0 3px 0 var(--ink);
+}
+
+.options button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: -4px;
+}
+
+/*Seccion del reloj*/
+.chronometer, .timer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+  gap: 1rem;
+  width: 100%;
+  min-height: 60vh;
+  padding: 1.5rem;
+  background: var(--surface);
+  border-radius: 0 20px 20px 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .12);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/*Contador*/
+.time-container {
+  padding: 0;
+}
+
+.time-container span {
+  display: flex;
+  font-size: clamp(2.5rem, 14vw, 5rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .02em;
+  line-height: 1.1;
+}
+
+/*Mensaje*/
+.message-container {
+  display: flex;
+  gap: .5rem;
+  min-height: 2rem;
+}
+
+.message-pause,
+.message-continue {
+  grid-area: 1/1;
+  color: #fff;
+  padding: 5px 10px;
+  border-radius: 10px;
+  font-weight: bold;
+
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  transition: 
+    opacity .25s ease,
+    transform .25s ease,
+    visibility .25s;
+}
+
+.message-pause.is-visible,
+.message-continue.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.message-pause {
+  background-color: var(--danger);
+}
+
+.message-continue {
+  background-color: var(--ok);
+}
+
+/*Acciones*/
+.actions {
+  display: flex;
+  gap: 1rem;
+}
+
+.actions button {
+  width: 4.5rem;
+  height: 4.5rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  transition: background-color .15s, transform .1s;
+  cursor: pointer;
+}
+
+.actions button:hover:not(:disabled) { background: var(--soft); }
+.actions button:active:not(:disabled) { transform: scale(.96); }
+
+.actions button:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+.actions button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.actions button i {
+  font-size: 1.5rem;
+}
+
+/*Registro de las vueltas*/
+
+.laps {
+  width: 100%;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 170px;
+  overflow-y: auto;
+  font-variant-numeric: tabular-nums;
+  font-size: .9rem;
+}
+
+.laps:empty {
+  display: none;
+}
+
+.laps li {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: .75rem;
+  align-items: center;
+  padding: .45rem .7rem;
+  border-radius: 8px;
+  background: var(--soft);
+}
+
+.best-lap {
+  color: var(--ok);
+  font-weight: bold;
+}
+
+.worse-lap {
+  color: var(--danger);
+  font-weight: bold;
+}
+
+.lap-tag {
+  font-size: .65rem;
+  text-transform: uppercase;
+  letter-spacing: .06rem;
+  padding: .1rem .35rem;
+  border-radius: 999px;
+  background-color: var(--ok);
+  color: var(--surface);
+}
+
+.worse-lap .lap-tag {
+  background: var(--danger);
+}
+
+/*Seccion del temporizador*/
+
+
+/*Ingreso de tiempo restante*/
+.time-input {
+  display: flex;
+  gap: 10px;
+}
+
+.time-input .field {
+  font-weight: bold;
+  
+}
+
+.time-input .field input {
+  border-radius: 8px;
+  width: 4.5rem;
+  padding: .4rem;
+  text-align: center;
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+  border: 1px solid var(--line);
+}
+
+.time-input .field input:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+
+.presets {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.presets button {
+  padding: 10px;
+  border-radius: 5px;
+  background-color: var(--soft);
+  cursor: pointer;
+  border: 1px solid var(--line);
+  transition: background-color .3s;
+}
+
+.presets button:hover {
+  background: var(--line);
+}
