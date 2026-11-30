@@ -57,7 +57,8 @@
     <!-- Temporizador -->
     <section class="timer" id="panel-timer" role="tabpanel" aria-labelledby="tab-timer" hidden>
         <div class="time-container">
-          <span id="time-timer" role="timer" aria-live="off">05:00</span>
+          <span id="tMinutes" role="timer" aria-live="off">05</span>:
+          <span id="tSeconds" role="timer" aria-live="off">00</span>
         </div>
 
         <div class="time-input">
@@ -72,7 +73,7 @@
           </div>
         </div>
 
-        <div class="presets" role="group" aria-label="Duraciones rápidas">
+        <div class="presets" id="presets" role="group" aria-label="Duraciones rápidas">
           <button type="button" class="preset" data-minutos="1">1 min</button>
           <button type="button" class="preset" data-minutos="5">5 min</button>
           <button type="button" class="preset" data-minutos="10">10 min</button>
