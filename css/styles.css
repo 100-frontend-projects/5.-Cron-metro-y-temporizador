@@ -91,6 +91,10 @@ body {
 /*Contador*/
 .time-container {
   padding: 0;
+  display: flex;
+  font-size: clamp(2.5rem, 14vw, 5rem);
+  font-weight: 700;
+  
 }
 
 .time-container span {
